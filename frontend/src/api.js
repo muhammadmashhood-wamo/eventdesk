@@ -1,5 +1,6 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1'
-const WS_BASE_URL = import.meta.env.VITE_WS_BASE_URL || 'ws://localhost:8000/api/v1'
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1'
+const WS_PROTOCOL = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
+const WS_BASE_URL = import.meta.env.VITE_WS_BASE_URL || `${WS_PROTOCOL}//${window.location.host}/api/v1`
 const AUTH_ROUTES = ['/auth/login', '/auth/refresh', '/auth/register']
 
 let refreshPromise = null

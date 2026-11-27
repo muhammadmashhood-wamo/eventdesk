@@ -10,6 +10,36 @@ EventDesk is an event discovery and ticket booking application. The backend is a
 
 ## Setup
 
+### Run with Docker
+
+Install Docker Engine with the Docker Compose plugin, or Docker Desktop if you prefer a graphical app. On Linux, follow the instructions for your distribution in the [Docker Engine installation guide](https://docs.docker.com/engine/install/); Docker Desktop for Linux is also available in its [installation guide](https://docs.docker.com/desktop/setup/install/linux/). You do not need to install Python, Node.js, or PostgreSQL on the host for this method. Docker downloads the required base images and application dependencies on the first build.
+
+From the project root, copy the Docker environment template and set local credentials:
+
+```sh
+cp .env.example .env
+openssl rand -hex 32
+openssl rand -hex 16
+```
+
+Put the first generated value in `SECRET_KEY` and the second in `POSTGRES_PASSWORD` in `.env`. Hex values avoid URL-encoding issues in the database connection string. Keep `.env` private; it is excluded from the Docker build context and Git.
+
+Build and start the application:
+
+```sh
+docker compose up --build
+```
+
+Compose starts PostgreSQL, waits for it to become healthy, runs the Alembic migrations, and then starts the API and frontend. Open:
+
+- Frontend: `http://localhost:8080`
+- API documentation: `http://localhost:8000/docs`
+- Health check: `http://localhost:8080/health`
+
+Stop the containers with `Ctrl+C`, or run `docker compose down` in another terminal. Database data is kept in a named Docker volume. To remove the containers and permanently delete that database volume, run `docker compose down -v`.
+
+Check that Docker and Compose are installed with `docker --version` and `docker compose version`.
+
 ### Backend
 
 Create a local environment file in `backend/` and update its database URL and secret key:
